@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "indicate"
-description = "Transliterations to/from Indian languages"
+description = "Transliterate between English and 12+ Indic languages with a word table, a local model or an LLM"
 readme = "README.md"
 version = "0.12.0"
 authors = [
@@ -20,8 +20,17 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Utilities",
+    "Intended Audience :: Science/Research",
+    "Topic :: Text Processing :: Linguistic",
 ]
-keywords = ["transliterate", "indic", "hindi", "english"]
+keywords = [
+    "transliteration",
+    "indic languages",
+    "hindi",
+    "english",
+    "romanization",
+    "nlp",
+]
 requires-python = ">=3.13"
 dependencies = [
     "click>=8.4.2",
@@ -82,6 +91,9 @@ train = [
 [project.urls]
 Homepage = "https://github.com/in-rolls/indicate"
 Repository = "https://github.com/in-rolls/indicate"
+Documentation = "https://in-rolls.github.io/indicate/"
+Issues = "https://github.com/in-rolls/indicate/issues"
+Changelog = "https://github.com/in-rolls/indicate/blob/master/CHANGELOG.md"
 
 [project.scripts]
 indicate = "indicate.cli:main"

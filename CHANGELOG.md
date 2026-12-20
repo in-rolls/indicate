@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Transliterating one word with the model engine no longer fails on Apple Silicon with torch 2.16 ("could not
+  create a primitive"). torch 2.16 sends CPU LSTMs through oneDNN, which
+  fails on a batch of one
+  ([pytorch#210121](https://github.com/pytorch/pytorch/issues/210121)); the
+  LSTM now runs on torch's native kernel, as it did under torch 2.15.
+
 ## 0.12.0 — 2026-10-25
 
 ### Changed

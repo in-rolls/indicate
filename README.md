@@ -1,4 +1,6 @@
+<!-- py-canon:title:start -->
 # Indicate: Transliterate Indic Languages with PyTorch and LLMs
+<!-- py-canon:title:end -->
 
 [![PyPI Version](https://img.shields.io/pypi/v/indicate.svg)](https://pypi.python.org/pypi/indicate)
 [![Downloads](https://static.pepy.tech/badge/indicate)](https://pepy.tech/project/indicate)

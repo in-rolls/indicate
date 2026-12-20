@@ -7,11 +7,11 @@ import torch
 from torch import nn
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Generator
 
 
 @contextmanager
-def _native_lstm_kernel() -> Iterator[None]:
+def _native_lstm_kernel() -> Generator[None]:
     """Run an LSTM on torch's native CPU kernel instead of oneDNN.
 
     torch 2.16 on Apple Silicon sends CPU LSTMs through oneDNN, which fails on

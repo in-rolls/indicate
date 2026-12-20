@@ -4,6 +4,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F  # noqa: N812 - torch convention
 
+from indicate.encoder import _native_lstm_kernel
+
 
 class Decoder(nn.Module):
     """LSTM decoder with Luong (dot-product) attention.
@@ -45,6 +47,7 @@ class Decoder(nn.Module):
         context = torch.bmm(weights, encoder_outputs)  # [B, T, U]
 
         lstm_in = torch.cat([context, x], dim=-1)  # [B, T, U + E]
-        outputs, new_state = self.lstm(lstm_in, state)
+        with _native_lstm_kernel():
+            outputs, new_state = self.lstm(lstm_in, state)
         logits = self.fc(outputs)  # [B, T, V]
         return logits, new_state

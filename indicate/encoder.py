@@ -1,7 +1,31 @@
 from __future__ import annotations
 
+from contextlib import contextmanager
+from typing import TYPE_CHECKING
+
 import torch
 from torch import nn
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+
+
+@contextmanager
+def _native_lstm_kernel() -> Iterator[None]:
+    """Run an LSTM on torch's native CPU kernel instead of oneDNN.
+
+    torch 2.16 on Apple Silicon sends CPU LSTMs through oneDNN, which fails on
+    a batch of one with gradients off ("could not create a primitive"):
+    https://github.com/pytorch/pytorch/issues/210121. The native kernel is what
+    torch 2.15 used on these machines. torch.backends.mkldnn.flags() is avoided
+    because it also resets oneDNN's TF32 setting and warns on every call.
+    """
+    enabled = torch.backends.mkldnn.enabled
+    torch.backends.mkldnn.enabled = False
+    try:
+        yield
+    finally:
+        torch.backends.mkldnn.enabled = enabled
 
 
 class Encoder(nn.Module):
@@ -20,5 +44,6 @@ class Encoder(nn.Module):
         self, x: torch.Tensor
     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
         emb = self.embedding(x)
-        outputs, (h, c) = self.lstm(emb)
+        with _native_lstm_kernel():
+            outputs, (h, c) = self.lstm(emb)
         return outputs, (h, c)

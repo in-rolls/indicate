@@ -41,9 +41,9 @@ dependencies = [
     "torch>=2.9.0; python_version >= '3.14'",
     "safetensors>=0.4.2; python_version < '3.14'",
     "safetensors>=0.5.0; python_version >= '3.14'",
-    "huggingface-hub>=0.34.0,<3",  # lazy-download model weights at first use
+    "huggingface-hub>=2.7.0,<3",  # lazy-download model weights at first use
     "litellm>=1.80.10; python_version < '3.14'",
-    "litellm>=1.110.2; python_version >= '3.14'",  # For LLM-based transliteration
+    "litellm>=1.113.4; python_version >= '3.14'",  # For LLM-based transliteration
     "batchlane>=0.1.0",
 ]
 
@@ -51,13 +51,13 @@ dependencies = [
 docs = [
     "sphinx>=7.0",
     "furo>=2024.1.29",
-    "sphinx-autodoc-typehints>=1.25",
+    "sphinx-autodoc-typehints>=3.17.10",
     "sphinx-copybutton>=0.5",
     "myst-parser>=2.0",
     "py-canon @ git+https://github.com/gojiplus/py-canon@v1",
 ]
 dev = [
-    "ruff>=0.14",
+    "ruff>=0.17.7",
     "pyright>=1.1.390",
     "pydoclint>=0.5",
     "pre-commit>=4",
@@ -71,10 +71,10 @@ test = [
     # The Kannada harvest regression tests import the mechanical transliterator.
     # The dev group includes this group, so Pyright can also resolve the import
     # from gazetteer/phonetic.py without installing the larger train group.
-    "indic-transliteration>=2.3",
+    "indic-transliteration>=2.5.0",
     "pytest>=7.0",
     "pytest-cov>=4.0",
-    "pytest-xdist>=3.0",
+    "pytest-xdist>=3.9.0",
     "respx>=0.21",
 ]
 train = [
@@ -85,7 +85,7 @@ train = [
     # Mechanical Devanagari/Gurmukhi -> IAST, used by gazetteer/phonetic.py to
     # tell a romanization from a translation. Build-time only; never imported by
     # the installed package.
-    "indic-transliteration>=2.3",
+    "indic-transliteration>=2.5.0",
 ]
 
 [project.urls]

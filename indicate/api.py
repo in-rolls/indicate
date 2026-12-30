@@ -20,6 +20,7 @@ from __future__ import annotations
 from itertools import islice
 from typing import TYPE_CHECKING, Any
 
+from ._reporting import reporter
 from .engine import Candidates, build, resolve_words
 from .languages import PAIRS, resolve_pair
 from .transliterator import DEFAULT_BEAM
@@ -61,6 +62,7 @@ def _split(text: object) -> list[str]:
     return []
 
 
+@reporter.guard
 def transliterate_batch(
     texts: Sequence[str],
     *,
@@ -99,6 +101,21 @@ def transliterate_batch(
         to ``n`` candidates each.
     """
     texts = list(texts)
+    engine_label = (
+        engine
+        if isinstance(engine, str)
+        else (",".join(engine) if engine is not None else "default")
+    )
+    reporter.crumb(
+        "transliterate_batch",
+        batch_size=len(texts),
+        source=source or "auto",
+        target=target,
+        engine=engine_label,
+        n=n,
+        beam=beam,
+        texts=reporter.profile(texts),
+    )
     # Cap the number of *non-blank* texts sampled, not the number of positions
     # inspected. Blank entries are supported and come back as "", so slicing
     # texts[:50] meant a batch opening with 50 blanks had nothing to detect
@@ -107,6 +124,7 @@ def transliterate_batch(
         islice((t for t in texts if isinstance(t, str) and t.strip()), 50)
     )
     src, tgt = resolve_pair(source, target, sample)
+    reporter.crumb("resolved_pair", source=src, target=tgt)
     pair = PAIRS.get((src, tgt))
     if pair is None:
         # No local pair, but an LLM may still cover it; synthesize a config that

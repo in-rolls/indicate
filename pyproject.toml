@@ -45,6 +45,7 @@ dependencies = [
     "litellm>=1.80.10; python_version < '3.14'",
     "litellm>=1.110.2; python_version >= '3.14'",  # For LLM-based transliteration
     "batchlane>=0.1.0",
+    "pratfall>=0.1.0",
 ]
 
 [dependency-groups]
@@ -97,6 +98,9 @@ Changelog = "https://github.com/in-rolls/indicate/blob/master/CHANGELOG.md"
 
 [project.scripts]
 indicate = "indicate.cli:main"
+
+[tool.uv.sources]
+pratfall = { git = "https://github.com/gojiplus/pratfall", rev = "main" }
 
 # Ruff configuration
 [tool.ruff]

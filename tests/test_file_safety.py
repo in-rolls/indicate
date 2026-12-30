@@ -6,7 +6,6 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 from indicate.file_utils import (
     BatchProgress,
@@ -346,18 +345,18 @@ class TestTextIO(unittest.TestCase):
                 output_path.unlink()
 
 
-class TestAtomicWriting(unittest.TestCase):
-    """Test atomic writing functionality."""
+class TestWriting(unittest.TestCase):
+    """Test writing results."""
 
-    def test_atomic_write_success(self):
-        """Test successful atomic write with real files."""
+    def test_write_success(self):
+        """Test writing real files."""
         with tempfile.TemporaryDirectory() as tmp_dir:
             output_path = Path(tmp_dir) / "test_output.json"
             results = [TransliterationResult(1, "राज", "Raj", "hindi", "english")]
 
             # Should not raise any exception
             write_output_safely(
-                results, output_path, OutputFormat.JSON, "hindi", "english", atomic=True
+                results, output_path, OutputFormat.JSON, "hindi", "english"
             )
 
             # Verify file was created and contains expected content
@@ -368,20 +367,6 @@ class TestAtomicWriting(unittest.TestCase):
             self.assertEqual(len(data["results"]), 1)
             self.assertEqual(data["results"][0]["input_text"], "राज")
             self.assertEqual(data["results"][0]["output_text"], "Raj")
-
-    @patch("pathlib.Path.open", autospec=True)
-    def test_non_atomic_write(self, mock_file):
-        """Test non-atomic write."""
-        results = [TransliterationResult(1, "राज", "Raj", "hindi", "english")]
-        output_path = Path("/tmp/test_output.json")
-
-        write_output_safely(
-            results, output_path, OutputFormat.JSON, "hindi", "english", atomic=False
-        )
-
-        # Verify the file was opened directly, at the requested path. autospec
-        # keeps `self` in the call record, so the path stays assertable.
-        mock_file.assert_called_once_with(output_path, "w", encoding="utf-8")
 
 
 class TestBatchProgress(unittest.TestCase):

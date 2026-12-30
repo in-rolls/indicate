@@ -143,9 +143,6 @@ def cli(ctx: click.Context) -> None:
 @click.option("--api-key", default=None, help="LLM API key; else read from the env")
 @click.option("--backup", is_flag=True, help="Back up the output file before writing")
 @click.option(
-    "--atomic/--no-atomic", default=True, help="Write the output file atomically"
-)
-@click.option(
     "--dry-run", is_flag=True, help="Show what would be written, write nothing"
 )
 @click.option("--quiet", "-q", is_flag=True, help="Suppress progress output")
@@ -162,7 +159,6 @@ def transliterate(
     llm_model: str | None,
     api_key: str | None,
     backup: bool,
-    atomic: bool,
     dry_run: bool,
     quiet: bool,
 ) -> None:
@@ -190,7 +186,6 @@ def transliterate(
         llm_model: LLM model name.
         api_key: LLM API key.
         backup: Back up an existing output file first.
-        atomic: Write the output file atomically.
         dry_run: Report what would be written without writing it.
         quiet: Suppress progress output.
     """
@@ -270,7 +265,7 @@ def transliterate(
             created = create_backup(output_file)
             if created and not quiet:
                 click.echo(f"Backed up to {created}", err=True)
-        write_output_safely(results, output_file, output_format, src, tgt, atomic)
+        write_output_safely(results, output_file, output_format, src, tgt)
         if not quiet:
             click.echo(f"Results written to {output_file}", err=True)
 

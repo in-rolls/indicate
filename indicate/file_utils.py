@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -106,16 +105,11 @@ class BatchProgress:
             "results": [result.to_dict() for result in self.results],
         }
 
-        # Use atomic write for progress file too
-        with tempfile.NamedTemporaryFile(
-            mode="w", delete=False, dir=self.progress_file.parent, suffix=".tmp"
-        ) as tmp_file:
-            json.dump(progress_data, tmp_file, indent=2, ensure_ascii=False)
-            tmp_file.flush()
-            os.fsync(tmp_file.fileno())
-
-        # Atomic rename
-        Path(tmp_file.name).rename(self.progress_file)
+        # A crash while saving must not cost the progress already recorded.
+        temporary = self.progress_file.with_suffix(".tmp")
+        with temporary.open("w", encoding="utf-8") as f:
+            json.dump(progress_data, f, indent=2, ensure_ascii=False)
+        temporary.replace(self.progress_file)
 
     @classmethod
     def load_progress(cls, progress_file: Path) -> BatchProgress | None:
@@ -242,9 +236,8 @@ def write_output_safely(
     output_format: str,
     source_lang: str,
     target_lang: str,
-    atomic: bool = True,
 ) -> None:
-    """Write transliteration results to file safely.
+    """Write transliteration results to a file.
 
     Args:
         results: List of transliteration results.
@@ -252,7 +245,6 @@ def write_output_safely(
         output_format: Output format (text, json, csv).
         source_lang: Source language.
         target_lang: Target language.
-        atomic: Whether to use atomic writing.
 
     Raises:
         ValueError: If ``output_format`` is not a supported format.
@@ -260,50 +252,6 @@ def write_output_safely(
     if output_format not in OutputFormat.VALID_FORMATS:
         raise ValueError(f"Invalid output format: {output_format}")
 
-    # Choose write function
-    if atomic:
-        _write_file_atomic(
-            results, output_path, output_format, source_lang, target_lang
-        )
-    else:
-        _write_file_direct(
-            results, output_path, output_format, source_lang, target_lang
-        )
-
-
-def _write_file_atomic(
-    results: list[TransliterationResult],
-    output_path: Path,
-    output_format: str,
-    source_lang: str,
-    target_lang: str,
-) -> None:
-    """Write file using atomic operation (temp file + rename)."""
-    with tempfile.NamedTemporaryFile(
-        mode="w",
-        encoding="utf-8",
-        delete=False,
-        dir=output_path.parent,
-        suffix=".tmp",
-        prefix=f"{output_path.stem}_",
-    ) as tmp_file:
-        _write_content(tmp_file, results, output_format, source_lang, target_lang)
-        tmp_file.flush()
-        os.fsync(tmp_file.fileno())
-
-    # Atomic rename
-    Path(tmp_file.name).rename(output_path)
-    logger.info("Safely wrote %d results to %s", len(results), output_path)
-
-
-def _write_file_direct(
-    results: list[TransliterationResult],
-    output_path: Path,
-    output_format: str,
-    source_lang: str,
-    target_lang: str,
-) -> None:
-    """Write file directly (less safe but faster)."""
     with output_path.open("w", encoding="utf-8") as f:
         _write_content(f, results, output_format, source_lang, target_lang)
 

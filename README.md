@@ -14,7 +14,7 @@
 - **🔀 Composable Backends**: Chain a word table, a local model and an LLM in any order
 - **🌍 Multi-Language**: 12+ Indic languages, with the source script auto-detected
 - **🔄 Bidirectional**: Supports both Indic→English and English→Indic transliteration
-- **🛡️ Production Ready**: Safe file handling, atomic writes, backup support
+- **🛡️ Production Ready**: Safe file handling, backup support
 - **📊 Structured Output**: Rich JSON format with metadata and error handling
 - **⚡ Batch Processing**: Efficient processing of large files with progress tracking
 

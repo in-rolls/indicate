@@ -60,7 +60,7 @@ dev = [
     "pyright>=1.1.390",
     "pydoclint>=0.5",
     "pre-commit>=4",
-    "types-tqdm>=4.66",
+    "types-tqdm>=4.70.0.20261217",
     # Same reason: gazetteer/mine_frequency.py imports pyarrow.parquet, and
     # pyright runs against a dev-group sync in CI.
     "pyarrow>=15",

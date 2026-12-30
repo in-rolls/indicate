@@ -10,6 +10,12 @@
   ([pytorch#210121](https://github.com/pytorch/pytorch/issues/210121)); a single row is
   now scored as two copies, which avoids that kernel without touching torch's
   process-wide backend settings.
+- Output files get ordinary permissions. They were readable only by their owner.
+
+### Removed
+
+- `--atomic/--no-atomic` and the `atomic` argument of `write_output_safely`. The
+  output is written directly.
 
 ## 0.12.0 — 2026-10-25
 

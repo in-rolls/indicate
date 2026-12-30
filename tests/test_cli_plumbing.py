@@ -1,7 +1,7 @@
 """The CLI's file-handling options, with the transliteration stubbed out.
 
 ``cli.transliterate`` is two things welded together: a resolver, and about
-seventy lines of output plumbing -- format selection, backup, atomic rename,
+seventy lines of output plumbing -- format selection, backup,
 dry-run, blank-line alignment, n-best joining. The plumbing had no tests at all,
 because every existing CLI test needed a real backend and therefore an artifact,
 and a test that skips on a fresh clone is not a test of the plumbing.
@@ -16,6 +16,7 @@ options get checked at all: they have no observable effect on output otherwise.
 from __future__ import annotations
 
 import json
+import os
 from typing import TYPE_CHECKING
 
 import pytest
@@ -189,15 +190,15 @@ def test_no_backup_flag_means_no_backup_file(
     assert not [p for p in tmp_path.iterdir() if ".backup_" in p.name]
 
 
-def test_no_atomic_writes_the_same_bytes_and_leaves_no_temp_file(
+@pytest.mark.skipif(os.name != "posix", reason="POSIX file modes")
+def test_output_gets_ordinary_permissions(
     runner, stub_backends, infile, tmp_path: Path
 ):
-    atomic = tmp_path / "atomic.txt"
-    direct = tmp_path / "direct.txt"
-    _run(runner, "--input", infile, "--output", atomic)
-    _run(runner, "--input", infile, "--output", direct, "--no-atomic")
-    assert direct.read_bytes() == atomic.read_bytes()
-    assert not [p for p in tmp_path.iterdir() if p.suffix == ".tmp"]
+    out = tmp_path / "out.txt"
+    _run(runner, "--input", infile, "--output", out)
+    ordinary = tmp_path / "ordinary.txt"
+    ordinary.touch()
+    assert out.stat().st_mode == ordinary.stat().st_mode
 
 
 def test_n_best_joins_candidates_on_one_line(runner, stub_backends, tmp_path: Path):

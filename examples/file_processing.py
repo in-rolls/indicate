@@ -65,9 +65,9 @@ def safe_file_processing_example():
             for i, line in enumerate(lines)
         ]
 
-        # 4. Write output safely with atomic operation
+        # 4. Write output
         write_output_safely(
-            results, output_file, OutputFormat.JSON, "hindi", "english", atomic=True
+            results, output_file, OutputFormat.JSON, "hindi", "english"
         )
         print("💾 Results written safely")
 

@@ -24,5 +24,5 @@ jobs:
       # Measured on CI (fresh clone, no local lookup tables): 76.53%, minus
       # one point of slack. Locally the suite reaches 81%.
       coverage-floor: 75
-      python-versions: '["3.13", "3.14"]'  # repo floor is 3.13
+      python-versions: '["3.14", "3.15"]'
       run-preen: true

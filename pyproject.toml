@@ -16,7 +16,6 @@ license-files = ["LICENSE"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Utilities",
@@ -31,7 +30,7 @@ keywords = [
     "romanization",
     "nlp",
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
     "click>=8.4.2",
     "tqdm>=4.70.2",

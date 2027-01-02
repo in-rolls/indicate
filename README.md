@@ -26,7 +26,7 @@ Hindi • Tamil • Telugu • Bengali • Gujarati • Kannada • Malayalam �
 
 We strongly recommend installing `indicate` inside a Python virtual environment (see [venv documentation](https://docs.python.org/3/library/venv.html#creating-virtual-environments))
 
-**Requirements:** Python 3.13+
+**Requirements:** Python 3.14+
 
 ```bash
 pip install indicate
